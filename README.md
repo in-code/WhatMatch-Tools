@@ -1,1 +1,37 @@
 # WhatMatch-Tools
+
+Outils pratiques autour de [WhatMatch](https://whatmatch.be/) pour faciliter les encodages liés aux compétitions de tennis.
+
+## Assistant de disponibilités AFT
+
+Ce script utilisateur facilite l’encodage des disponibilités dans l’espace **Mes inscriptions** du portail [AFT](https://tennis.tppwb.be/). Il permet de réutiliser ses horaires d’un tournoi à l’autre et de gérer plusieurs profils sur le même appareil.
+
+- Enregistrer et appliquer une grille d’horaires par profil.
+- Ajuster un créneau par pas de 30 minutes.
+- Indiquer explicitement qu’une journée est indisponible.
+- Copier une grille de disponibilités.
+- Accéder directement à **Encoder autres disponibilités** depuis **Mes inscriptions**.
+
+Les horaires indiquent les heures auxquelles une rencontre peut commencer. Dans un profil, un champ vide reprend les horaires par défaut du tournoi. Une journée marquée ❌ indique que le joueur est indisponible.
+
+### Installation et utilisation
+
+Le fichier `.user.js` sera disponible après l’intégration de la version 1.3.0 dans ce dépôt.
+
+1. Installer l’extension **Violentmonkey** dans votre navigateur.
+2. Ouvrir le fichier `.user.js` avec l’extension pour installer le script.
+3. Dans **Mes inscriptions**, ouvrir l’inscription concernée, puis **Encoder autres disponibilités**.
+4. Choisir un profil, appliquer sa grille et vérifier les créneaux.
+5. Cliquer sur **Sauver** dans le portail AFT pour enregistrer les disponibilités.
+
+Les profils sont stockés localement dans Violentmonkey. La sauvegarde des disponibilités dans le portail AFT se fait manuellement.
+
+### Compatibilité
+
+L’assistant fonctionne avec **Firefox et Chrome sous Windows**, ainsi qu’avec **Firefox sur smartphone Android**. La compatibilité avec d’autres navigateurs et plateformes reste à évaluer.
+
+## À propos du projet
+
+L’Assistant de disponibilités AFT est un outil gratuit et indépendant, proposé par WhatMatch.be. Il s’agit d’un outil non officiel. Son utilisation ne nécessite pas de compte WhatMatch.
+
+WhatMatch-Tools est un projet initié et dirigé par Jean-François Wils, développé et maintenu par Incode.be avec l’assistance de ChatGPT (OpenAI).
