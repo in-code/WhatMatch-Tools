@@ -16,7 +16,7 @@ Les horaires indiquent les heures auxquelles une rencontre peut commencer. Dans 
 
 ### Installation et utilisation
 
-Le fichier `.user.js` sera disponible après l’intégration de la version 1.3.0 dans ce dépôt.
+Le [script V1.3.0 au format `.user.js`](tools/aft-disponibilites/aft-disponibilites-1.3.0.user.js) est disponible dans ce dépôt.
 
 1. Installer l’extension **Violentmonkey** dans votre navigateur.
 2. Ouvrir le fichier `.user.js` avec l’extension pour installer le script.
