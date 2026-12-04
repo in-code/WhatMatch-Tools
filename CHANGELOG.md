@@ -1,5 +1,9 @@
 # Journal des versions
 
+## V1.3.1 — En préparation
+
+- Sur les cartes de **Mes inscriptions**, « Disponibilités » adopte le style des liens AFT et une icône calendrier-horloge. Le lien se place entre la catégorie et la date de rencontre. [UX-04](https://github.com/in-code/WhatMatch-Tools/issues/7)
+
 ## V1.3.0 — Base stable importée le 3 décembre 2026
 
 - Assistant de profils horaires avec application à la grille AFT, gestion des créneaux multiples et des journées indisponibles, ajustement par pas de 30 minutes et copie de la grille.
