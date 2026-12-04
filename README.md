@@ -26,6 +26,10 @@ Les horaires indiquent les heures auxquelles une rencontre peut commencer. Dans 
 
 Les profils sont stockés localement dans Violentmonkey. La sauvegarde des disponibilités dans le portail AFT se fait manuellement.
 
+### Mises à jour dans Violentmonkey
+
+Pour rattacher le script à la dernière version stable, choisissez **Installer depuis une URL** dans Violentmonkey et utilisez [l’adresse directe du fichier d’installation](https://raw.githubusercontent.com/in-code/WhatMatch-Tools/main/tools/aft-disponibilites/whatmatch-tools.user.js). Si vous aviez installé le script depuis un ZIP ou par collage, installez-le par-dessus la copie existante. Les profils sont conservés dans le stockage du script. Violentmonkey peut ensuite rechercher les nouvelles versions à cette adresse selon ses réglages de mise à jour.
+
 ### Compatibilité
 
 L’assistant fonctionne avec **Firefox et Chrome sous Windows**, ainsi qu’avec **Firefox sur smartphone Android**. La compatibilité avec d’autres navigateurs et plateformes reste à évaluer.
