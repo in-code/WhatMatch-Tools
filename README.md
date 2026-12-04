@@ -16,10 +16,10 @@ Les horaires indiquent les heures auxquelles une rencontre peut commencer. Dans 
 
 ### Installation et utilisation
 
-[WatchMatch Tools — dernière version stable](tools/aft-disponibilites/whatmatch-tools.user.js)
+[WatchMatch Tools — dernière version stable](https://raw.githubusercontent.com/in-code/WhatMatch-Tools/main/tools/aft-disponibilites/whatmatch-tools.user.js)
 
 1. Installer l’extension **Violentmonkey** dans votre navigateur.
-2. Depuis la page GitHub du fichier, télécharger le `.user.js`, puis l’ouvrir dans Violentmonkey pour l’installer.
+2. Dans Violentmonkey, choisir **Installer depuis une URL** et coller l’adresse du lien ci-dessus. Pour une installation depuis un fichier, télécharger le `.user.js` depuis sa [page GitHub](tools/aft-disponibilites/whatmatch-tools.user.js).
 3. Dans **Mes inscriptions**, ouvrir l’inscription concernée, puis **Encoder autres disponibilités**.
 4. Choisir un profil, appliquer sa grille et vérifier les créneaux.
 5. Cliquer sur **Sauver** dans le portail AFT pour enregistrer les disponibilités.
@@ -28,7 +28,7 @@ Les profils sont stockés localement dans Violentmonkey. La sauvegarde des dispo
 
 ### Mises à jour dans Violentmonkey
 
-Pour rattacher le script à la dernière version stable, choisissez **Installer depuis une URL** dans Violentmonkey et utilisez [l’adresse directe du fichier d’installation](https://raw.githubusercontent.com/in-code/WhatMatch-Tools/main/tools/aft-disponibilites/whatmatch-tools.user.js). Si vous aviez installé le script depuis un ZIP ou par collage, installez-le par-dessus la copie existante. Les profils sont conservés dans le stockage du script. Violentmonkey peut ensuite rechercher les nouvelles versions à cette adresse selon ses réglages de mise à jour.
+Si vous aviez installé le script depuis un ZIP ou par collage, utilisez **Installer depuis une URL** avec le lien de téléchargement ci-dessus en gardant la copie existante. Vos profils sont stockés localement. Violentmonkey peut ensuite rechercher les nouvelles versions à cette adresse selon ses réglages. L’adresse de la page GitHub du fichier contient `/blob/` et sert à consulter le code dans GitHub.
 
 ### Compatibilité
 
