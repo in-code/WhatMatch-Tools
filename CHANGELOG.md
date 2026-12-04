@@ -1,5 +1,10 @@
 # Journal des versions
 
+## V1.3.1 — En préparation
+
+- Sur les cartes de **Mes inscriptions**, « Disponibilités » adopte le style des liens AFT et une icône calendrier-horloge. Le lien se place entre la catégorie et la date de rencontre. [UX-04](https://github.com/in-code/WhatMatch-Tools/issues/7)
+- Le panneau de l’assistant indique discrètement qu’il s’agit d’un outil gratuit proposé par WhatMatch.be.
+
 ## V1.3.0 — Base stable importée le 3 décembre 2026
 
 - Assistant de profils horaires avec application à la grille AFT, gestion des créneaux multiples et des journées indisponibles, ajustement par pas de 30 minutes et copie de la grille.
@@ -13,5 +18,6 @@
 | Firefox sous Windows | Recette utilisateur 20/20 sur la V1.3.0 d’origine |
 | Firefox sur smartphone Android | Recette utilisateur 20/20 sur la V1.3.0 d’origine |
 | Chrome sous Windows | Fonctionnement confirmé par l’utilisateur |
+| Safari sur iPad Pro avec Stay, sans compte Stay | Fonctionnement et bouton d’accès rapide confirmés par l’utilisateur. Configuration Apple de référence. |
 
 Le contrôle de syntaxe JavaScript et la comparaison des fichiers archivés ont été effectués à l’import. La V1.2.8 constitue la version de repli historique. Les scénarios restant à valider figurent dans la [feuille de route](docs/ROADMAP.md).

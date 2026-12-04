@@ -11,7 +11,7 @@ La V1.3.0 constitue la base stable de l’Assistant de disponibilités AFT. Voir
 | UX-03 · Compacité du panneau C2 | À concevoir avec FCT-05 | Adapter le panneau au smartphone et intégrer la commande d’enregistrement des profils. |
 | NAV-02 · Consultation après le début du tournoi | À étudier | Observer l’interface AFT sur une inscription réelle avant de concevoir le parcours. |
 | NAV-03 · Vue graphique AFT | À étudier | Les blocs graphiques représentent des indisponibilités. Les créneaux du formulaire textuel indiquent les disponibilités. |
-| PUB-01 · Distribution | À préparer | Vérifier les permissions, la confidentialité et les conditions d’utilisation AFT. Valider la licence MIT déjà présente dans le dépôt comme choix de diffusion, l’installation, la mise à jour, les GitHub Releases et le retour à une version stable. V1.4.1 envisagée pour la bêta publique et V1.5.0 pour la diffusion stabilisée. |
+| PUB-01 · Ouverture du dépôt et distribution | Priorité après la V1.3.1 | Après la V1.3.1, préparer l’ouverture publique du dépôt. Vérifier la confidentialité de l’historique, les permissions et les conditions d’utilisation AFT. Préparer l’installation, la mise à jour, les GitHub Releases et le retour à une version stable. La bêta V1.4.1 et la diffusion stabilisée V1.5.0 restent des jalons indicatifs. |
 | WM-01 · Présentation sur WhatMatch.be | À prévoir | Présenter les outils et ajouter une attribution discrète dans l’assistant, sans compte WhatMatch obligatoire. |
 
 ## Recettes à compléter
@@ -20,6 +20,10 @@ La V1.3.0 constitue la base stable de l’Assistant de disponibilités AFT. Voir
 - Inscription réelle avec édition refusée par l’AFT (`canEdit=False`).
 - Horaires différents pour les catégories adultes et jeunes.
 - Tablette Android et autres couples navigateur et plateforme à évaluer.
+
+## Référence de compatibilité Apple
+
+La [V1.3.0 archivée](../tools/aft-disponibilites/aft-disponibilites-1.3.0.user.js) est la référence pour la configuration testée, Safari sur iPad Pro avec Stay sans compte Stay. Prévoir des recettes sur Apple ponctuellement, à l’occasion d’une évolution majeure. Les versions intermédiaires s’appuient sur cette référence.
 
 ## Référence visuelle
 
