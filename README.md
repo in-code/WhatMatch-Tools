@@ -16,10 +16,10 @@ Les horaires indiquent les heures auxquelles une rencontre peut commencer. Dans 
 
 ### Installation et utilisation
 
-Script à télécharger : [WatchMatch Tools](tools/aft-disponibilites/whatmatch-tools.user.js).
+[WatchMatch Tools — dernière version stable](tools/aft-disponibilites/whatmatch-tools.user.js)
 
 1. Installer l’extension **Violentmonkey** dans votre navigateur.
-2. Ouvrir le fichier `.user.js` avec l’extension pour installer le script.
+2. Depuis la page GitHub du fichier, télécharger le `.user.js`, puis l’ouvrir dans Violentmonkey pour l’installer.
 3. Dans **Mes inscriptions**, ouvrir l’inscription concernée, puis **Encoder autres disponibilités**.
 4. Choisir un profil, appliquer sa grille et vérifier les créneaux.
 5. Cliquer sur **Sauver** dans le portail AFT pour enregistrer les disponibilités.
