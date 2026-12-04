@@ -30,8 +30,14 @@ Les profils sont stockés localement dans Violentmonkey. La sauvegarde des dispo
 
 L’assistant fonctionne avec **Firefox et Chrome sous Windows**, ainsi qu’avec **Firefox sur smartphone Android**. La compatibilité avec d’autres navigateurs et plateformes reste à évaluer.
 
+Sur **iPad Pro**, la configuration de référence est **Safari avec Stay, sans compte Stay**, avec la [V1.3.0 archivée](tools/aft-disponibilites/aft-disponibilites-1.3.0.user.js). L’accès rapide aux disponibilités a été vérifié dans cette configuration.
+
 ## À propos du projet
 
 L’Assistant de disponibilités AFT est un outil gratuit et indépendant, proposé par WhatMatch.be. Il s’agit d’un outil non officiel. Son utilisation ne nécessite pas de compte WhatMatch.
 
 WhatMatch-Tools est un projet initié et dirigé par Jean-François Wils, développé et maintenu par Incode.be avec l’assistance de ChatGPT (OpenAI).
+
+## Licence
+
+Le projet est sous [licence MIT](LICENSE). Une [traduction française](LICENSE.fr.md) accompagne le texte original anglais.

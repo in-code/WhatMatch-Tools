@@ -18,5 +18,6 @@
 | Firefox sous Windows | Recette utilisateur 20/20 sur la V1.3.0 d’origine |
 | Firefox sur smartphone Android | Recette utilisateur 20/20 sur la V1.3.0 d’origine |
 | Chrome sous Windows | Fonctionnement confirmé par l’utilisateur |
+| Safari sur iPad Pro avec Stay, sans compte Stay | Fonctionnement et bouton d’accès rapide confirmés par l’utilisateur. Configuration Apple de référence. |
 
 Le contrôle de syntaxe JavaScript et la comparaison des fichiers archivés ont été effectués à l’import. La V1.2.8 constitue la version de repli historique. Les scénarios restant à valider figurent dans la [feuille de route](docs/ROADMAP.md).
