@@ -1,0 +1,17 @@
+# Journal des versions
+
+## V1.3.0 — Base stable importée le 3 décembre 2026
+
+- Assistant de profils horaires avec application à la grille AFT, gestion des créneaux multiples et des journées indisponibles, ajustement par pas de 30 minutes et copie de la grille.
+- Accès au formulaire de disponibilités depuis les cartes d’inscription et adaptation de l’interface à la largeur de l’écran.
+- Deux noms de profils par défaut remplacés par **Profil A** et **Profil B** lors de l’import. Les deux fichiers archivés ont le même contenu. [PR d’import](https://github.com/in-code/WhatMatch-Tools/pull/2)
+
+### Validation
+
+| Environnement | Résultat consigné |
+| --- | --- |
+| Firefox sous Windows | Recette utilisateur 20/20 sur la V1.3.0 d’origine |
+| Firefox sur smartphone Android | Recette utilisateur 20/20 sur la V1.3.0 d’origine |
+| Chrome sous Windows | Fonctionnement confirmé par l’utilisateur |
+
+Le contrôle de syntaxe JavaScript et la comparaison des fichiers archivés ont été effectués à l’import. La V1.2.8 constitue la version de repli historique. Les scénarios restant à valider figurent dans la [feuille de route](docs/ROADMAP.md).

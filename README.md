@@ -16,7 +16,7 @@ Les horaires indiquent les heures auxquelles une rencontre peut commencer. Dans 
 
 ### Installation et utilisation
 
-Le [script V1.3.0 au format `.user.js`](tools/aft-disponibilites/aft-disponibilites-1.3.0.user.js) est disponible dans ce dépôt.
+Script à télécharger : [WatchMatch Tools](tools/aft-disponibilites/whatmatch-tools.user.js).
 
 1. Installer l’extension **Violentmonkey** dans votre navigateur.
 2. Ouvrir le fichier `.user.js` avec l’extension pour installer le script.
