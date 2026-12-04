@@ -17,3 +17,11 @@ Le responsable valide la fusion après revue du diff et des résultats sur le de
 ## Publier
 
 La publication ou l’ouverture du dépôt à un public plus large fait l’objet d’une décision distincte. Préparer les artefacts versionnés, la vérification des données et permissions, les instructions d’installation et de mise à jour, ainsi que l’accès à une version stable de repli. Après publication, vérifier les liens et le parcours d’installation prévu.
+
+### Fichier d’installation
+
+Le lien du README pointe vers `tools/aft-disponibilites/whatmatch-tools.user.js`. Ce fichier contient la dernière version stable validée pour la diffusion.
+
+Pour chaque nouvelle version stable, préparer dans le même changement les archives versionnées `.user.js` et `.txt`, l’entrée du journal des versions et la copie du `.user.js` vers `whatmatch-tools.user.js`. Vérifier que les trois fichiers ont le même contenu et que `@version` correspond au numéro des archives. Le fichier d’installation conserve son nom d’une version à l’autre.
+
+Après intégration, vérifier sur la branche de distribution que le lien du README mène au fichier attendu et que celui-ci correspond à l’archive validée. Pour un retour arrière autorisé, rétablir le contenu du fichier d’installation à partir de l’archive stable choisie et consigner la version rétablie.
