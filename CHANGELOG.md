@@ -1,5 +1,9 @@
 # Journal des versions
 
+## V1.3.2 — En préparation
+
+- Déclare l’adresse du fichier stable comme source de mise à jour pour Violentmonkey. [PUB-01](https://github.com/in-code/WhatMatch-Tools/issues/10)
+
 ## V1.3.1 — Version stable
 
 - Sur les cartes de **Mes inscriptions**, « Disponibilités » adopte le style des liens AFT et une icône calendrier-horloge. Le lien se place entre la catégorie et la date de rencontre. [UX-04](https://github.com/in-code/WhatMatch-Tools/issues/7)
