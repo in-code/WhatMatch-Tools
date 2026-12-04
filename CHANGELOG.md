@@ -1,9 +1,11 @@
 # Journal des versions
 
-## V1.3.1 — En préparation
+## V1.3.1 — Version stable
 
 - Sur les cartes de **Mes inscriptions**, « Disponibilités » adopte le style des liens AFT et une icône calendrier-horloge. Le lien se place entre la catégorie et la date de rencontre. [UX-04](https://github.com/in-code/WhatMatch-Tools/issues/7)
 - Le panneau de l’assistant indique discrètement qu’il s’agit d’un outil gratuit proposé par WhatMatch.be.
+
+La version fonctionne sous Firefox sur PC Windows et sur Android. Le téléchargement de l’archive ZIP a aussi été vérifié sur Android. [Recette V1.3.1](https://github.com/in-code/WhatMatch-Tools/pull/8)
 
 ## V1.3.0 — Base stable importée le 3 décembre 2026
 

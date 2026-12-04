@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AFT - Copier les disponibilités
 // @namespace    AFT-Tools
-// @version      1.3.0
+// @version      1.3.1
 // @description  Copier et appliquer des profils horaires sans sauvegarde AFT automatique
 // @match        https://tennis.tppwb.be/*
 // @grant        GM_setClipboard
@@ -258,7 +258,9 @@
     #aft-profile-tools { display:block; width:100%; max-width:none; box-sizing:border-box; align-self:stretch; clear:both; background:var(--vm-bg); border:1px solid var(--vm-border); border-radius:10px; padding:14px; margin:10px 0 14px; }
     #aft-profile-tools .vm-heading { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 16px; margin-bottom:12px; }
     #aft-profile-tools .vm-heading strong { font-size:17px; font-weight:600; }
-    #aft-profile-tools .vm-heading small { font-size:11px; color:var(--vm-accent); }
+    #aft-profile-tools .vm-heading small, #aft-profile-tools .vm-credit { font-size:11px; color:var(--vm-accent); }
+    #aft-profile-tools .vm-credit { margin:8px 0 0; }
+    #aft-profile-tools .vm-credit a { color:inherit; text-decoration:underline; }
     #aft-profile-tools .vm-actions { display:flex; flex-wrap:wrap; align-items:center; gap:7px; }
     #aft-profile-tools .vm-btn, .aft-profile-dialog .vm-btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; border:1px solid var(--vm-border); border-radius:7px; padding:8px 10px; background:white; color:var(--vm-ink); font:inherit; font-size:13px; line-height:1.35; cursor:pointer; }
     #aft-profile-tools .vm-primary, .aft-profile-dialog .vm-primary { background:var(--vm-accent); border-color:var(--vm-accent); color:white; }
@@ -287,8 +289,12 @@
     #playerAvailabilities .vm-step:disabled { opacity:.45; cursor:default; }
     #aft-profile-tools button:focus-visible, .aft-profile-dialog button:focus-visible, #playerAvailabilities .vm-step:focus-visible { outline:2px solid #6F4855; outline-offset:2px; }
 
-    /* V1.3.0 — only the availability form modal, not the scheduler. */
-    .aft-direct-availability { display:block; width:calc(100% - 10px); margin:5px; background:#F0E3E4; color:#34252B; border:1px solid #E1CFD2; }
+    .btn.aft-direct-availability {
+        display:inline-flex; align-items:center; gap:0.35em; max-width:100%;
+        padding:0; border:0; background:none; font:inherit; text-align:left;
+    }
+    .btn.aft-direct-availability:focus-visible { outline:auto; }
+    /* The availability form modal uses a compact layout. */
     @media (max-width:449px) {
         .modal.aft-availability-modal { padding:0 !important; }
         .aft-availability-modal .modal-dialog { width:100% !important; margin:0 !important; }
@@ -312,7 +318,8 @@
         settings:'<circle cx="12" cy="12" r="3"/><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.09a2 2 0 0 1 1 1.73v.5a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.09a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.73l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>',
         copy:'<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
         help:'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/>',
-        info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>'
+        info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+        availability:'<path d="M3 9h17M7 3v4m9-4v4M10 19H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v3"/><circle cx="17" cy="17" r="5"/><path d="M17 14.5V17l1.5 1"/>'
     };
     function icon(name){const el=document.createElement('span');el.setAttribute('aria-hidden','true');el.style.display='inline-flex';el.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+iconPaths[name]+'</svg>';return el;}
     function notify(message,error=false){const status=document.querySelector('#aft-profile-tools .vm-status');if(!status)return;status.hidden=!message;status.dataset.error=String(error);status.querySelector('.vm-status-text').textContent=message;}
@@ -413,9 +420,18 @@
         ]) {const li=document.createElement('li');li.textContent=text;instructions.append(li);}
         help.append(instructions);
         const heading=document.createElement('div');heading.className='vm-heading';const title=document.createElement('strong');title.textContent='Assistant disponibilités';const subtitle=document.createElement('small');subtitle.textContent='Extension locale · non officielle';heading.append(title,subtitle);
+        const credit = document.createElement('p');
+        credit.className = 'vm-credit';
+        const origin = document.createElement('a');
+        origin.href = 'https://whatmatch.be/';
+        origin.target = '_blank';
+        origin.rel = 'noopener noreferrer';
+        origin.textContent = 'WhatMatch.be';
+        credit.append('Un outil gratuit proposé par ', origin);
+
         const actions=document.createElement('div');actions.className='vm-actions';const lab=document.createElement('span');lab.textContent='Profil';select.setAttribute('aria-label','Profil horaire');applyBtn.classList.add('vm-primary');configBtn.prepend(icon('settings'));copy.prepend(icon('copy'));
         const helpBtn=button('Aide',()=>{help.hidden=!help.hidden;help.open=!help.hidden;helpBtn.setAttribute('aria-expanded',String(!help.hidden));});helpBtn.prepend(icon('help'));helpBtn.setAttribute('aria-expanded','false');
-        actions.append(lab,select,applyBtn,configBtn,copy,helpBtn);bar.append(heading,actions,status,help);container.before(bar);
+        actions.append(lab,select,applyBtn,configBtn,copy,helpBtn);bar.append(heading,actions,status,help,credit);container.before(bar);
     }
     // V1.3.0 — navigation, separate from the profile engine.
     const directContexts = new WeakMap();
@@ -491,10 +507,19 @@
             try {
                 if (registrationParams(menu).searchParams.get('ShowSeeAvailabilities')?.toLowerCase() !== 'true') continue;
                 const button = document.createElement('button');
-                button.type = 'button'; button.className = 'btn btn-default aft-direct-availability';
-                button.textContent = 'Disponibilités';
+                button.type = 'button';
+                button.className = 'btn btn-link aft-direct-availability';
+                button.append(icon('availability'), 'Disponibilités');
                 button.addEventListener('click',()=>openDirect(menu,button));
-                card.appendChild(button);
+
+                const row = document.createElement('dd');
+                row.append(button);
+                const category = card.querySelector(
+                    ':scope > dd a[href*="/MyAFT/Competitions/TournamentDetail/"], ' +
+                    ':scope > dd a[data-url*="/MyAFT/Competitions/TournamentDetail/"]'
+                )?.closest('dd');
+                if (category) category.after(row);
+                else card.append(row);
             } catch (error) { console.warn('[AFT-Tools] Inscription non reconnue',error); }
         }
     }
