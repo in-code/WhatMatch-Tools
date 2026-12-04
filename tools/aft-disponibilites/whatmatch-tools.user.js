@@ -1,13 +1,14 @@
 // ==UserScript==
 // @name         AFT - Copier les disponibilités
 // @namespace    AFT-Tools
-// @version      1.3.1
+// @version      1.3.2
 // @description  Copier et appliquer des profils horaires sans sauvegarde AFT automatique
 // @match        https://tennis.tppwb.be/*
 // @grant        GM_setClipboard
 // @grant        GM_getValue
 // @grant        GM_setValue
 // @grant        unsafeWindow
+// @downloadURL  https://raw.githubusercontent.com/in-code/WhatMatch-Tools/main/tools/aft-disponibilites/whatmatch-tools.user.js
 // @run-at       document-idle
 // ==/UserScript==
 (function () {

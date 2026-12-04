@@ -1,6 +1,6 @@
 # Journal des versions
 
-## V1.3.2 — En préparation
+## V1.3.2 — Version stable
 
 - Déclare l’adresse du fichier stable comme source de mise à jour pour Violentmonkey. [PUB-01](https://github.com/in-code/WhatMatch-Tools/issues/10)
 
