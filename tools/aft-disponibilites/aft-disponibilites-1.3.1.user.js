@@ -258,7 +258,9 @@
     #aft-profile-tools { display:block; width:100%; max-width:none; box-sizing:border-box; align-self:stretch; clear:both; background:var(--vm-bg); border:1px solid var(--vm-border); border-radius:10px; padding:14px; margin:10px 0 14px; }
     #aft-profile-tools .vm-heading { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 16px; margin-bottom:12px; }
     #aft-profile-tools .vm-heading strong { font-size:17px; font-weight:600; }
-    #aft-profile-tools .vm-heading small { font-size:11px; color:var(--vm-accent); }
+    #aft-profile-tools .vm-heading small, #aft-profile-tools .vm-credit { font-size:11px; color:var(--vm-accent); }
+    #aft-profile-tools .vm-credit { margin:8px 0 0; }
+    #aft-profile-tools .vm-credit a { color:inherit; text-decoration:underline; }
     #aft-profile-tools .vm-actions { display:flex; flex-wrap:wrap; align-items:center; gap:7px; }
     #aft-profile-tools .vm-btn, .aft-profile-dialog .vm-btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; border:1px solid var(--vm-border); border-radius:7px; padding:8px 10px; background:white; color:var(--vm-ink); font:inherit; font-size:13px; line-height:1.35; cursor:pointer; }
     #aft-profile-tools .vm-primary, .aft-profile-dialog .vm-primary { background:var(--vm-accent); border-color:var(--vm-accent); color:white; }
@@ -418,9 +420,18 @@
         ]) {const li=document.createElement('li');li.textContent=text;instructions.append(li);}
         help.append(instructions);
         const heading=document.createElement('div');heading.className='vm-heading';const title=document.createElement('strong');title.textContent='Assistant disponibilités';const subtitle=document.createElement('small');subtitle.textContent='Extension locale · non officielle';heading.append(title,subtitle);
+        const credit = document.createElement('p');
+        credit.className = 'vm-credit';
+        const origin = document.createElement('a');
+        origin.href = 'https://whatmatch.be/';
+        origin.target = '_blank';
+        origin.rel = 'noopener noreferrer';
+        origin.textContent = 'WhatMatch.be';
+        credit.append('Un outil gratuit proposé par ', origin);
+
         const actions=document.createElement('div');actions.className='vm-actions';const lab=document.createElement('span');lab.textContent='Profil';select.setAttribute('aria-label','Profil horaire');applyBtn.classList.add('vm-primary');configBtn.prepend(icon('settings'));copy.prepend(icon('copy'));
         const helpBtn=button('Aide',()=>{help.hidden=!help.hidden;help.open=!help.hidden;helpBtn.setAttribute('aria-expanded',String(!help.hidden));});helpBtn.prepend(icon('help'));helpBtn.setAttribute('aria-expanded','false');
-        actions.append(lab,select,applyBtn,configBtn,copy,helpBtn);bar.append(heading,actions,status,help);container.before(bar);
+        actions.append(lab,select,applyBtn,configBtn,copy,helpBtn);bar.append(heading,actions,status,help,credit);container.before(bar);
     }
     // V1.3.0 — navigation, separate from the profile engine.
     const directContexts = new WeakMap();
