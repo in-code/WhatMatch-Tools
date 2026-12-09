@@ -1,9 +1,9 @@
 # Journal des versions
 
-## V1.3.5 — Candidate
+## V1.3.6 — Candidate
 
-- Depuis **Mes inscriptions**, le raccourci **Disponibilités** ouvre le formulaire si l’AFT autorise l’édition. Sinon, il ouvre la fiche du tournoi et utilise le lien natif **Voir mes disponibilités** de l’inscription lorsque l’AFT le propose. [NAV-02](https://github.com/in-code/WhatMatch-Tools/issues/14)
-- Attend que l’AFT ait chargé ses scripts avant d’activer l’onglet **Catégories**.
+- Depuis **Mes inscriptions**, le raccourci **Disponibilités** ouvre le formulaire si l’AFT autorise l’édition. Sinon, il ouvre la consultation avec le lien natif **Voir mes disponibilités** de l’inscription depuis **Mes inscriptions**. [NAV-02](https://github.com/in-code/WhatMatch-Tools/issues/14)
+- Dans la grille textuelle verrouillée, l’assistant conserve la copie de la grille et retire ses commandes de modification.
 
 ## V1.3.3 — Version de validation
 

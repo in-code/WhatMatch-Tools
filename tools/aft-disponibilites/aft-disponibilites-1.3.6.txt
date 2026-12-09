@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AFT - Copier les disponibilités
 // @namespace    AFT-Tools
-// @version      1.3.5
+// @version      1.3.6
 // @description  Copier et appliquer des profils horaires sans sauvegarde AFT automatique
 // @match        https://tennis.tppwb.be/*
 // @grant        GM_setClipboard
@@ -187,9 +187,11 @@
     }
     let lastDefaultSource='';
     async function apply(profile) {
+        if (readOnlyAvailability()) throw Error('Disponibilités en lecture seule');
         const plan=profile.hours.map((v,i)=>{try{return parseDay(v);}catch(e){throw Error(days[i]+' : '+e.message);}});
         const defaults=plan.some(v=>v===null)?await tournamentDefaults():null;
         lastDefaultSource=defaults?.source||'';
+        if (readOnlyAvailability()) throw Error('Disponibilités en lecture seule');
         const rs=rows();
         if(!rs.length) throw Error('Formulaire introuvable');
         // Précontrôle : aucun changement si un composant indispensable manque déjà.
@@ -341,8 +343,20 @@
         for(const other of slots(row)){if(other===slot)continue;const [x,y]=inputs(other);if(x?.value&&y?.value&&from<=minutes(y.value)&&to>=minutes(x.value))return null;}
         return asTime(n);
     }
+    function readOnlyAvailability(form = document.querySelector('#playerAvailabilities')) {
+        if (!form) return false;
+        const scope = form.closest('.modal') || form;
+        if (/vous ne pouvez plus modifier vos disponibilités/i.test(scope.textContent)) return true;
+        const dayControls = [...form.querySelectorAll('input[type="checkbox"][data-date]')];
+        return dayControls.length > 0 && dayControls.every(control => control.matches(':disabled'));
+    }
+
     function refreshSteps(){document.querySelectorAll('#playerAvailabilities .vm-step').forEach(b=>{const input=document.getElementById(b.dataset.input);try{b.disabled=!input||proposed(input,Number(b.dataset.delta))===null;}catch(e){b.disabled=true;}});}
     function mountSteps(){
+        if (readOnlyAvailability()) {
+            document.querySelectorAll('#playerAvailabilities .vm-step').forEach(button => button.remove());
+            return;
+        }
         document.querySelectorAll('#playerAvailabilities .vm-step').forEach(b=>{if(!document.getElementById(b.dataset.input))b.remove();});
         for(const slot of document.querySelectorAll('#playerAvailabilities .row[data-guid]')){
             const host=slot.querySelector('.col-sm-12');
@@ -356,7 +370,7 @@
                     if([...host.querySelectorAll('.vm-step')].some(b=>b.dataset.input===input.id&&Number(b.dataset.delta)===delta))continue;
                     const b=document.createElement('button');b.type='button';b.className='vm-step';b.dataset.delta=delta;b.dataset.input=input.id;b.textContent=delta<0?'−':'+';
                     b.title=(delta<0?'Retirer':'Ajouter')+' 30 minutes à l’heure '+(input.name==='timeFrom'?'de début':'de fin');b.setAttribute('aria-label',b.title);
-                    b.addEventListener('click',()=>{try{const current=document.getElementById(b.dataset.input);if(!current)return;const next=proposed(current,delta);if(next===null)return;setTime(current,next);notify('Horaire modifié — non sauvegardé sur l’AFT.');}catch(e){notify(e.message+' — vérifier la grille.',true);}finally{refreshSteps();}});
+                    b.addEventListener('click',()=>{try{const current=document.getElementById(b.dataset.input);if(!current||readOnlyAvailability())return;const next=proposed(current,delta);if(next===null)return;setTime(current,next);notify('Horaire modifié — non sauvegardé sur l’AFT.');}catch(e){notify(e.message+' — vérifier la grille.',true);}finally{refreshSteps();}});
                     if(delta<0)wrapper.before(b);else wrapper.after(b);
                 }
             }
@@ -388,8 +402,14 @@
         dialog.addEventListener('close',()=>dialog.remove());document.body.append(dialog);render();dialog.showModal();
     }
     function mount(){
-        const container=document.querySelector('#playerAvailabilities');if(!container||document.getElementById('aft-profile-tools'))return;
+        const container=document.querySelector('#playerAvailabilities');
+        const previous=document.getElementById('aft-profile-tools');
+        if(!container) { previous?.remove(); return; }
+        const readOnly=readOnlyAvailability(container);
+        if(previous?.nextElementSibling===container && previous.dataset.readOnly===String(readOnly)) return;
+        previous?.remove();
         const bar=document.createElement('div');bar.id='aft-profile-tools';bar.className='vm-panel';
+        bar.dataset.readOnly=String(readOnly);
         const select=document.createElement('select');select.className='form-control';select.style.width='auto';
         function refresh(){select.replaceChildren();profiles.forEach((p,i)=>select.add(new Option(p.name,i)));select.value=selected;}
         select.onchange=()=>selected=Number(select.value);refresh();
@@ -420,7 +440,7 @@
             'Seul le bouton Sauver de l’AFT enregistre officiellement les horaires. Le script ne le déclenche jamais.'
         ]) {const li=document.createElement('li');li.textContent=text;instructions.append(li);}
         help.append(instructions);
-        const heading=document.createElement('div');heading.className='vm-heading';const title=document.createElement('strong');title.textContent='Assistant disponibilités';const subtitle=document.createElement('small');subtitle.textContent='Extension locale · non officielle';heading.append(title,subtitle);
+        const heading=document.createElement('div');heading.className='vm-heading';const title=document.createElement('strong');title.textContent='Assistant disponibilités';const subtitle=document.createElement('small');subtitle.textContent=readOnly?'Lecture seule':'Extension locale · non officielle';heading.append(title,subtitle);
         const credit = document.createElement('p');
         credit.className = 'vm-credit';
         const origin = document.createElement('a');
@@ -432,7 +452,9 @@
 
         const actions=document.createElement('div');actions.className='vm-actions';const lab=document.createElement('span');lab.textContent='Profil';select.setAttribute('aria-label','Profil horaire');applyBtn.classList.add('vm-primary');configBtn.prepend(icon('settings'));copy.prepend(icon('copy'));
         const helpBtn=button('Aide',()=>{help.hidden=!help.hidden;help.open=!help.hidden;helpBtn.setAttribute('aria-expanded',String(!help.hidden));});helpBtn.prepend(icon('help'));helpBtn.setAttribute('aria-expanded','false');
-        actions.append(lab,select,applyBtn,configBtn,copy,helpBtn);bar.append(heading,actions,status,help,credit);container.before(bar);
+        if(readOnly) actions.append(copy);
+        else actions.append(lab,select,applyBtn,configBtn,copy,helpBtn);
+        bar.append(heading,actions,status,help,credit);container.before(bar);
     }
     // V1.3.0 — navigation, separate from the profile engine.
     const directContexts = new WeakMap();
@@ -461,7 +483,6 @@
         ['idCategory', 'IdCategory'],
         ['idUnavailability', 'IDUnavailability']
     ];
-    const consultationKey = 'aft-tools-pending-consultation';
     const tournamentPath = id => '/MyAFT/Competitions/TournamentDetail/' + id;
 
     function registrationContext(params) {
@@ -484,77 +505,44 @@
         return registrationKeys.every(([key]) => params.get(key) === context[key]);
     }
 
-    function openConsultation(context) {
-        sessionStorage.setItem(consultationKey, JSON.stringify({
-            context,
-            expiresAt: Date.now() + 30000
-        }));
-        location.assign(tournamentPath(context.idTournoi));
+    function nativeConsultationLink(root, context) {
+        const links = [...root.querySelectorAll(availabilitySelector)].filter(link => {
+            if (!/^showMyPopover\(this\);?$/.test(link.getAttribute('onclick')?.trim() ?? '')) return false;
+            try {
+                const params = availabilityParams(link);
+                return matchesRegistration(params, context) &&
+                    params.get('isPopover')?.toLowerCase() === 'true' &&
+                    params.get('canEdit')?.toLowerCase() !== 'true';
+            } catch {
+                return false;
+            }
+        });
+        if (links.length > 1) throw Error('Plusieurs liens de consultation pour cette inscription');
+        return links[0];
     }
 
-    function resumeConsultation() {
-        if (!/^\/MyAFT\/Competitions\/TournamentDetail\/\d+\/?$/.test(location.pathname)) return;
-        let pending;
-        try {
-            const saved = sessionStorage.getItem(consultationKey);
-            if (!saved) return;
-            sessionStorage.removeItem(consultationKey);
-            pending = JSON.parse(saved);
-        } catch {
-            return;
-        }
-        const context = pending?.context;
-        if (!context || !(pending.expiresAt > Date.now()) ||
-            !registrationKeys.every(([key]) => /^\d+$/.test(context[key] ?? '')) ||
-            location.pathname.replace(/\/$/, '') !== tournamentPath(context.idTournoi)) return;
+    async function readAftHtml(url, signal, headers) {
+        const response = await fetch(url, {credentials: 'same-origin', signal, headers});
+        if (!response.ok) throw Error('HTTP '+response.status);
+        if (response.redirected) throw Error('Page AFT redirigée. Vérifier la connexion et réessayer.');
+        return new DOMParser().parseFromString(await response.text(), 'text/html');
+    }
 
-        const tab = document.querySelector('a[data-toggle="tab"][data-target="#tabTournamentDetailCategory"]');
-        const panel = document.querySelector('#tabTournamentDetailCategory');
-        const unavailable = () => alert('Assistant AFT : lien « Voir mes disponibilités » introuvable pour cette inscription.');
-        if (!tab || !panel) {
-            unavailable();
-            return;
-        }
+    async function findConsultation(menuDoc, context, signal) {
+        const fromMenu = nativeConsultationLink(menuDoc, context);
+        if (fromMenu) return fromMenu;
 
-        const finish = () => {
-            observer.disconnect();
-            clearTimeout(timer);
-        };
-        const openNativeLink = () => {
-            if (!panel.querySelector('dl.grid-data-item')) return;
-            const links = [...panel.querySelectorAll(`dl.grid-data-item ${availabilitySelector}[onclick="showMyPopover(this)"]`)]
-                .filter(link => {
-                    try {
-                        const params = availabilityParams(link);
-                        return matchesRegistration(params, context) &&
-                            params.get('isPopover')?.toLowerCase() === 'true' &&
-                            params.get('canEdit')?.toLowerCase() !== 'true';
-                    } catch {
-                        return false;
-                    }
-                });
-            finish();
-            if (links.length !== 1) {
-                unavailable();
-                return;
-            }
-            if (typeof unsafeWindow.showMyPopover !== 'function') {
-                alert('Assistant AFT : la fenêtre de consultation est indisponible. Utiliser le lien de la catégorie.');
-                return;
-            }
-            links[0].scrollIntoView({block: 'center'});
-            links[0].click();
-        };
-        const observer = new MutationObserver(openNativeLink);
-        const timer = setTimeout(() => {
-            finish();
-            alert('Assistant AFT : les catégories n’ont pas été chargées. Ouvrir l’onglet Catégories pour consulter l’inscription.');
-        }, 10000);
-        observer.observe(panel, {childList: true, subtree: true});
-        if (!tab.parentElement.classList.contains('active') || !panel.querySelector('dl.grid-data-item')) {
-            tab.click();
-        }
-        openNativeLink();
+        const detail = await readAftHtml(tournamentPath(context.idTournoi), signal);
+        const tab = detail.querySelector('a[data-target="#tabTournamentDetailCategory"][data-url]');
+        if (!tab) throw Error('Onglet Catégories introuvable sur la fiche du tournoi');
+        const categories = new URL(tab.dataset.url, location.origin);
+        if (categories.origin !== location.origin ||
+            categories.pathname !== '/MyAFT/Competitions/TournamentDetailCategories' ||
+            categories.searchParams.get('idTournoi') !== context.idTournoi) throw Error('Onglet Catégories inattendu');
+        const categoryDoc = await readAftHtml(categories.href, signal, {'X-Requested-With': 'XMLHttpRequest'});
+        const link = nativeConsultationLink(categoryDoc, context);
+        if (!link) throw Error('Lien « Voir mes disponibilités » introuvable pour cette inscription');
+        return link;
     }
 
     async function openDirect(menu, button) {
@@ -570,22 +558,28 @@
             const context = registrationContext(url.searchParams);
             controller = new AbortController();
             timer = setTimeout(()=>controller.abort(),10000);
-            const response = await fetch(url.href,{credentials:'same-origin',signal:controller.signal});
-            if (!response.ok) throw Error('HTTP '+response.status);
-            if (response.redirected) throw Error('Menu AFT redirigé. Vérifier la connexion et réessayer.');
-            const doc = new DOMParser().parseFromString(await response.text(),'text/html');
-            clearTimeout(timer);
-            if (!menu.isConnected || !button.isConnected || registrationParams(menu).href !== url.href) {
-                throw Error('Inscription actualisée : réessayer');
-            }
+            const doc = await readAftHtml(url.href, controller.signal);
+            const checkRegistration = () => {
+                if (!menu.isConnected || !button.isConnected || registrationParams(menu).href !== url.href) {
+                    throw Error('Inscription actualisée : réessayer');
+                }
+            };
+            checkRegistration();
             const availability = doc.querySelector(availabilitySelector);
             const params = availability ? availabilityParams(availability) : null;
             if (params && !matchesRegistration(params, context)) throw Error('Inscription AFT incohérente');
             if (params?.get('canEdit')?.toLowerCase() !== 'true') {
-                openConsultation(context);
+                const link = await findConsultation(doc, context, controller.signal);
+                checkRegistration();
+                if (typeof unsafeWindow.showMyPopover !== 'function') {
+                    throw Error('Fenêtre de consultation indisponible. Utiliser le lien de la catégorie sur la fiche du tournoi.');
+                }
+                button.dataset.url = link.dataset.url;
                 finish();
+                unsafeWindow.showMyPopover(button);
                 return;
             }
+            clearTimeout(timer);
             const data = {...context, canEdit: true};
             if (typeof unsafeWindow.showSubscriptionModal !== 'function') throw Error('Fonction AFT indisponible');
             const link = document.createElement('a');
@@ -626,9 +620,6 @@
     function update(){syncAvailabilityModal();mount();mountSteps();mountRegistrationButtons();}
     update();new MutationObserver(update).observe(document.body,{childList:true,subtree:true});
     document.addEventListener('click',e=>{if(directPending && e.target.closest?.('a.hamburger, [data-dismiss="modal"], a[onclick*="showMyPopover"], a[onclick*="showPlayerAvailabilities"]'))directPending.finish();},true);
-    // The portal binds the category tab when the page loads.
-    if (document.readyState === 'complete') setTimeout(resumeConsultation, 0);
-    else window.addEventListener('load', () => setTimeout(resumeConsultation, 0), {once: true});
     document.addEventListener('change',e=>{if(e.target.closest?.('#playerAvailabilities'))refreshSteps();});
     document.addEventListener('click',e=>{if(e.target.closest?.('#playerAvailabilities'))setTimeout(refreshSteps,0);});
 })();
