@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AFT - Copier les disponibilités
 // @namespace    AFT-Tools
-// @version      1.3.4
+// @version      1.3.5
 // @description  Copier et appliquer des profils horaires sans sauvegarde AFT automatique
 // @match        https://tennis.tppwb.be/*
 // @grant        GM_setClipboard
@@ -538,16 +538,22 @@
                 unavailable();
                 return;
             }
+            if (typeof unsafeWindow.showMyPopover !== 'function') {
+                alert('Assistant AFT : la fenêtre de consultation est indisponible. Utiliser le lien de la catégorie.');
+                return;
+            }
             links[0].scrollIntoView({block: 'center'});
             links[0].click();
         };
         const observer = new MutationObserver(openNativeLink);
         const timer = setTimeout(() => {
             finish();
-            unavailable();
+            alert('Assistant AFT : les catégories n’ont pas été chargées. Ouvrir l’onglet Catégories pour consulter l’inscription.');
         }, 10000);
         observer.observe(panel, {childList: true, subtree: true});
-        if (!tab.parentElement.classList.contains('active')) tab.click();
+        if (!tab.parentElement.classList.contains('active') || !panel.querySelector('dl.grid-data-item')) {
+            tab.click();
+        }
         openNativeLink();
     }
 
@@ -620,7 +626,9 @@
     function update(){syncAvailabilityModal();mount();mountSteps();mountRegistrationButtons();}
     update();new MutationObserver(update).observe(document.body,{childList:true,subtree:true});
     document.addEventListener('click',e=>{if(directPending && e.target.closest?.('a.hamburger, [data-dismiss="modal"], a[onclick*="showMyPopover"], a[onclick*="showPlayerAvailabilities"]'))directPending.finish();},true);
-    resumeConsultation();
+    // The portal binds the category tab when the page loads.
+    if (document.readyState === 'complete') setTimeout(resumeConsultation, 0);
+    else window.addEventListener('load', () => setTimeout(resumeConsultation, 0), {once: true});
     document.addEventListener('change',e=>{if(e.target.closest?.('#playerAvailabilities'))refreshSteps();});
     document.addEventListener('click',e=>{if(e.target.closest?.('#playerAvailabilities'))setTimeout(refreshSteps,0);});
 })();
