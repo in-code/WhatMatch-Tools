@@ -1,5 +1,9 @@
 # Journal des versions
 
+## V1.3.4 — Candidate
+
+- Depuis **Mes inscriptions**, le raccourci **Disponibilités** ouvre le formulaire si l’AFT autorise l’édition. Sinon, il ouvre la fiche du tournoi et utilise le lien natif **Voir mes disponibilités** de l’inscription lorsque l’AFT le propose. [NAV-02](https://github.com/in-code/WhatMatch-Tools/issues/14)
+
 ## V1.3.3 — Version de validation
 
 - Vérification du parcours de mise à jour Violentmonkey avec l’adresse habituelle du script et le stockage des profils existants. [PUB-01](https://github.com/in-code/WhatMatch-Tools/issues/10)
