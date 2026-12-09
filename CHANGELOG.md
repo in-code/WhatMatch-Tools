@@ -1,8 +1,8 @@
 # Journal des versions
 
-## V1.3.6 — Candidate
+## V1.3.7 — Candidate
 
-- Depuis **Mes inscriptions**, le raccourci **Disponibilités** ouvre le formulaire si l’AFT autorise l’édition. Sinon, il ouvre la consultation avec le lien natif **Voir mes disponibilités** de l’inscription depuis **Mes inscriptions**. [NAV-02](https://github.com/in-code/WhatMatch-Tools/issues/14)
+- Depuis **Mes inscriptions**, **Disponibilités +** ouvre directement la grille textuelle, en lecture seule quand l’AFT ferme l’édition. Le lien **Présentation graphique** ouvre la vue native du portail pour la même inscription. [NAV-02](https://github.com/in-code/WhatMatch-Tools/issues/14)
 - Dans la grille textuelle verrouillée, l’assistant conserve la copie de la grille et retire ses commandes de modification.
 
 ## V1.3.3 — Version de validation

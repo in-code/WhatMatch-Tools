@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AFT - Copier les disponibilités
 // @namespace    AFT-Tools
-// @version      1.3.6
+// @version      1.3.7
 // @description  Copier et appliquer des profils horaires sans sauvegarde AFT automatique
 // @match        https://tennis.tppwb.be/*
 // @grant        GM_setClipboard
@@ -345,6 +345,7 @@
     }
     function readOnlyAvailability(form = document.querySelector('#playerAvailabilities')) {
         if (!form) return false;
+        if (directContexts.get(form)?.canEdit === false) return true;
         const scope = form.closest('.modal') || form;
         if (/vous ne pouvez plus modifier vos disponibilités/i.test(scope.textContent)) return true;
         const dayControls = [...form.querySelectorAll('input[type="checkbox"][data-date]')];
@@ -505,14 +506,14 @@
         return registrationKeys.every(([key]) => params.get(key) === context[key]);
     }
 
-    function nativeConsultationLink(root, context) {
+    function nativeConsultationLink(root, context, canEdit) {
         const links = [...root.querySelectorAll(availabilitySelector)].filter(link => {
             if (!/^showMyPopover\(this\);?$/.test(link.getAttribute('onclick')?.trim() ?? '')) return false;
             try {
                 const params = availabilityParams(link);
                 return matchesRegistration(params, context) &&
                     params.get('isPopover')?.toLowerCase() === 'true' &&
-                    params.get('canEdit')?.toLowerCase() !== 'true';
+                    (canEdit || params.get('canEdit')?.toLowerCase() !== 'true');
             } catch {
                 return false;
             }
@@ -528,8 +529,8 @@
         return new DOMParser().parseFromString(await response.text(), 'text/html');
     }
 
-    async function findConsultation(menuDoc, context, signal) {
-        const fromMenu = nativeConsultationLink(menuDoc, context);
+    async function findConsultation(menuDoc, context, canEdit, signal) {
+        const fromMenu = nativeConsultationLink(menuDoc, context, canEdit);
         if (fromMenu) return fromMenu;
 
         const detail = await readAftHtml(tournamentPath(context.idTournoi), signal);
@@ -540,12 +541,12 @@
             categories.pathname !== '/MyAFT/Competitions/TournamentDetailCategories' ||
             categories.searchParams.get('idTournoi') !== context.idTournoi) throw Error('Onglet Catégories inattendu');
         const categoryDoc = await readAftHtml(categories.href, signal, {'X-Requested-With': 'XMLHttpRequest'});
-        const link = nativeConsultationLink(categoryDoc, context);
+        const link = nativeConsultationLink(categoryDoc, context, canEdit);
         if (!link) throw Error('Lien « Voir mes disponibilités » introuvable pour cette inscription');
         return link;
     }
 
-    async function openDirect(menu, button) {
+    async function openDirect(menu, button, graphical = false) {
         if (navBusy || busy) return;
         navBusy = true; button.disabled = true;
         let timer, controller;
@@ -568,19 +569,22 @@
             const availability = doc.querySelector(availabilitySelector);
             const params = availability ? availabilityParams(availability) : null;
             if (params && !matchesRegistration(params, context)) throw Error('Inscription AFT incohérente');
-            if (params?.get('canEdit')?.toLowerCase() !== 'true') {
-                const link = await findConsultation(doc, context, controller.signal);
+            const canEdit = params?.get('canEdit')?.toLowerCase() === 'true';
+            if (graphical || (!canEdit && params?.get('canEdit')?.toLowerCase() !== 'false')) {
+                const link = await findConsultation(doc, context, canEdit, controller.signal);
                 checkRegistration();
-                if (typeof unsafeWindow.showMyPopover !== 'function') {
-                    throw Error('Fenêtre de consultation indisponible. Utiliser le lien de la catégorie sur la fiche du tournoi.');
+                if (graphical) {
+                    if (typeof unsafeWindow.showMyPopover !== 'function') {
+                        throw Error('Fenêtre de consultation indisponible. Utiliser le lien de la catégorie sur la fiche du tournoi.');
+                    }
+                    button.dataset.url = link.dataset.url;
+                    finish();
+                    unsafeWindow.showMyPopover(button);
+                    return;
                 }
-                button.dataset.url = link.dataset.url;
-                finish();
-                unsafeWindow.showMyPopover(button);
-                return;
             }
             clearTimeout(timer);
-            const data = {...context, canEdit: true};
+            const data = {...context, canEdit};
             if (typeof unsafeWindow.showSubscriptionModal !== 'function') throw Error('Fonction AFT indisponible');
             const link = document.createElement('a');
             link.dataset.url = '/MyAFT/TournamentSubscription/PlayerAvailabilities';
@@ -603,11 +607,18 @@
                 const button = document.createElement('button');
                 button.type = 'button';
                 button.className = 'btn btn-link aft-direct-availability';
-                button.append(icon('availability'), 'Disponibilités');
+                button.append(icon('availability'), 'Disponibilités +');
+                button.title = 'Ouvrir la grille textuelle des disponibilités';
                 button.addEventListener('click',()=>openDirect(menu,button));
 
+                const graph = document.createElement('button');
+                graph.type = 'button';
+                graph.className = 'btn btn-link';
+                graph.textContent = 'Présentation graphique';
+                graph.addEventListener('click',()=>openDirect(menu,graph,true));
+
                 const row = document.createElement('dd');
-                row.append(button);
+                row.append(button, graph);
                 const category = card.querySelector(
                     ':scope > dd a[href*="/MyAFT/Competitions/TournamentDetail/"], ' +
                     ':scope > dd a[data-url*="/MyAFT/Competitions/TournamentDetail/"]'
