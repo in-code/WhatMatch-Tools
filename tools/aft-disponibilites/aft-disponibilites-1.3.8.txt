@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AFT - Copier les disponibilités
 // @namespace    AFT-Tools
-// @version      1.3.7
+// @version      1.3.8
 // @description  Copier et appliquer des profils horaires sans sauvegarde AFT automatique
 // @match        https://tennis.tppwb.be/*
 // @grant        GM_setClipboard
@@ -292,9 +292,10 @@
     #playerAvailabilities .vm-step:disabled { opacity:.45; cursor:default; }
     #aft-profile-tools button:focus-visible, .aft-profile-dialog button:focus-visible, #playerAvailabilities .vm-step:focus-visible { outline:2px solid #6F4855; outline-offset:2px; }
 
+    .aft-availability-actions { display:flex; flex-direction:column; align-items:flex-start; gap:0.25em; }
     .btn.aft-direct-availability {
         display:inline-flex; align-items:center; gap:0.35em; max-width:100%;
-        padding:0; border:0; background:none; font:inherit; text-align:left;
+        padding:0; border:0; background:none; font:inherit; text-align:left; white-space:normal;
     }
     .btn.aft-direct-availability:focus-visible { outline:auto; }
     /* The availability form modal uses a compact layout. */
@@ -322,7 +323,8 @@
         copy:'<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
         help:'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/>',
         info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
-        availability:'<path d="M3 9h17M7 3v4m9-4v4M10 19H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v3"/><circle cx="17" cy="17" r="5"/><path d="M17 14.5V17l1.5 1"/>'
+        availability:'<path d="M3 9h17M7 3v4m9-4v4M10 19H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v3"/><circle cx="17" cy="17" r="5"/><path d="M17 14.5V17l1.5 1"/>',
+        chart:'<path d="M3 4v16h18M7 17v-6h3v6zM12 17V8h3v9zM17 17V5h3v12z"/>'
     };
     function icon(name){const el=document.createElement('span');el.setAttribute('aria-hidden','true');el.style.display='inline-flex';el.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+iconPaths[name]+'</svg>';return el;}
     function notify(message,error=false){const status=document.querySelector('#aft-profile-tools .vm-status');if(!status)return;status.hidden=!message;status.dataset.error=String(error);status.querySelector('.vm-status-text').textContent=message;}
@@ -601,23 +603,24 @@
     function mountRegistrationButtons() {
         for (const menu of document.querySelectorAll('#divMyRegistrationsData .hamburger[data-url]')) {
             const card = menu.closest('dl.grid-data-item');
-            if (!card || card.querySelector('.aft-direct-availability')) continue;
+            if (!card || card.querySelector('.aft-availability-actions')) continue;
             try {
                 registrationContext(registrationParams(menu).searchParams);
                 const button = document.createElement('button');
                 button.type = 'button';
                 button.className = 'btn btn-link aft-direct-availability';
-                button.append(icon('availability'), 'Disponibilités +');
+                button.append(icon('availability'), 'Disponibilités');
                 button.title = 'Ouvrir la grille textuelle des disponibilités';
                 button.addEventListener('click',()=>openDirect(menu,button));
 
                 const graph = document.createElement('button');
                 graph.type = 'button';
-                graph.className = 'btn btn-link';
-                graph.textContent = 'Présentation graphique';
+                graph.className = button.className;
+                graph.append(icon('chart'), 'Présentation graphique');
                 graph.addEventListener('click',()=>openDirect(menu,graph,true));
 
                 const row = document.createElement('dd');
+                row.className = 'aft-availability-actions';
                 row.append(button, graph);
                 const category = card.querySelector(
                     ':scope > dd a[href*="/MyAFT/Competitions/TournamentDetail/"], ' +
